@@ -1,6 +1,4 @@
 # Earfirst
-Practice English listening in Chrome by covering burned-in Chinese subtitles. Hold a key to peek.
-# Earfirst
 
 Practice listening to English when Chinese subtitles are baked into the picture.
 Cover just the translation, listen once, then hold the backquote key to check what you heard.
