@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Earfirst — Subtitle Blocker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cover a subtitle line while listening. Hold the backquote key to peek.",
   "permissions": ["activeTab", "scripting", "storage"],
   "action": {"default_popup": "popup.html", "default_title": "Earfirst"}
