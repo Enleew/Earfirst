@@ -7,10 +7,11 @@
 <p id="status" role="status">Looking for a video…</p>
 <main hidden>
 <section aria-hidden="true"><strong>Listen first.</strong><span>先听一遍。</span><div></div></section>
-<small>Position preview</small>
-<label>Distance from bottom <output></output><input type="range" id="bottom" min="0" max="90" step=".5"></label>
+<small>Hold Shift on the video to move or resize from a corner</small>
+<label>Distance from bottom <output></output><input type="range" id="bottom" min="0" max="99" step=".5"></label>
 <label>Height <output></output><input type="range" id="height" min="1" max="35" step=".5"></label>
 <label>Width <output></output><input type="range" id="width" min="10" max="100"></label>
+<button id="blur" aria-pressed="false">Blur · Off</button>
 <footer><button id="reset">Reset</button> Hold <kbd>&#96;</kbd> on the page to peek</footer>
 </main>
 <script src="popup.js"></script>
