@@ -22,6 +22,7 @@ with sync_playwright() as p:
       g.fillStyle='white'; g.font='24px sans-serif';
       g.fillText('Listen first',330,375); g.fillText('先听一遍',330,420);
       window.chrome = window.chrome || {};
+      chrome.storage={local:{set:v=>window.saved=v}};
       chrome.runtime={onMessage:{addListener(fn){window.receive=fn}}};
     </script>""")
     page.wait_for_function("video.videoWidth === 800")
@@ -61,8 +62,31 @@ with sync_playwright() as p:
     ui.locator('#width').fill('60')
     page.wait_for_function("document.querySelector('div').offsetWidth === 480")
     assert ui.evaluate("Object.values(parent.saved)[0].width") == 60
+    ui.click('#blur')
+    assert band.evaluate("e=>getComputedStyle(e).backdropFilter") == 'blur(14px)'
+    page.evaluate("window.focus()")
+    page.keyboard.down("Shift")
+    def drag(x,y,dx,dy):
+        page.mouse.move(x,y)
+        page.mouse.down()
+        page.mouse.move(x+dx,y+dy,steps=4)
+        page.mouse.up()
+    drag(300,410,-60,-90)
+    assert abs(band.bounding_box()['x']-100)<1
+    for corner in ('nw','ne','sw','se'):
+        box = band.bounding_box()
+        left, top = 'w' in corner, 'n' in corner
+        drag(box['x']+(4 if left else box['width']-4),
+             box['y']+(4 if top else box['height']-4),
+             -8 if left else 8, -5 if top else 5)
+        resized = band.bounding_box()
+        assert abs(resized['width']-box['width']-8)<1, corner
+        assert abs(resized['height']-box['height']-5)<1
+    page.keyboard.up('Shift')
+    assert band.evaluate("e=>getComputedStyle(e).pointerEvents") == 'none'
+    assert abs(page.evaluate("Object.values(saved)[0].width")-64)<0.01
     page.evaluate("video.style.width='400px'")
-    page.wait_for_function("document.querySelector('div').offsetWidth === 240")
+    page.wait_for_function("document.querySelector('div').offsetWidth === 256")
     page.evaluate("document.querySelector('section').requestFullscreen()")
     page.wait_for_selector("section > div")
     page.evaluate("document.exitFullscreen()")
@@ -73,7 +97,8 @@ with sync_playwright() as p:
 
     ui = open_popup()
     assert ui.inner_text('#toggle') == 'Turn off'
-    assert ui.locator("#width").input_value() == "60"
+    assert ui.locator("#width").input_value() == "64"
+    assert ui.inner_text("#blur") == "Blur · On"
     ui.click('#toggle')
     band.wait_for(state='detached')
     browser.close()
