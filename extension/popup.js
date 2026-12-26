@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const inputs = [...document.querySelectorAll('input')];
-const defaults = {bottom: 4, height: 9, width: 100};
+const defaults = {bottom: 4, height: 9, width: 100, center: 50, blur: false};
 let tabId, key, enabled, settings;
 
 function fail() {
@@ -13,6 +13,12 @@ function render() {
   $('#toggle').disabled = false;
   $('#toggle').textContent = enabled ? 'Turn off' : 'Turn on';
   $('main').hidden = false;
+  const preview = $('section div');
+  preview.style.left = settings.center + '%';
+  preview.style.background = settings.blur ? 'rgba(0,0,0,.18)' : 'black';
+  preview.style.backdropFilter = settings.blur ? 'blur(5px)' : 'none';
+  $('#blur').textContent = settings.blur ? 'Blur · On' : 'Blur · Off';
+  $('#blur').setAttribute('aria-pressed', String(settings.blur));
   for (const input of inputs) {
     input.value = settings[input.id];
     const value = input.value + '%';
@@ -38,11 +44,13 @@ async function init() {
   });
   key = result.key;
   enabled = result.enabled;
-  settings = (await chrome.storage.local.get(key))[key] ?? {...defaults};
+  settings = {...defaults,...(await chrome.storage.local.get(key))[key]};
   $('#toggle').onclick = () => { enabled = !enabled; send(); };
   function adjust() {
     enabled = true;
     settings.bottom = Math.min(settings.bottom, 100 - settings.height);
+    const half = settings.width/2;
+    settings.center = Math.max(half, Math.min(100-half, settings.center));
     chrome.storage.local.set({[key]:settings});
     send();
   }
@@ -50,6 +58,7 @@ async function init() {
     settings[input.id] = Number(input.value);
     adjust();
   };
+  $('#blur').onclick = () => { settings.blur = !settings.blur; adjust(); };
   $('#reset').onclick = () => { settings = {...defaults}; adjust(); };
   await send();
 }
