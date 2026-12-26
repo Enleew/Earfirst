@@ -1,5 +1,7 @@
 # Earfirst
 
+English · [简体中文](README.zh-CN.md)
+
 Practice listening to English when Chinese subtitles are baked into the picture.
 Cover just the translation, listen once, then hold the backquote key to check what you heard.
 
