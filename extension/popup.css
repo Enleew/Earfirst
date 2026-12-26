@@ -19,3 +19,5 @@ output{float:right;color:#89f5bd;font-variant-numeric:tabular-nums}
 input{display:block;width:100%;accent-color:#89f5bd;margin:7px 0}
 footer{border-top:1px solid #30414a;padding-top:14px}
 kbd{padding:3px 7px;font-family:monospace}
+#blur{width:100%;margin-bottom:10px}
+#blur[aria-pressed=true]{background:#89f5bd;color:#11231e}
