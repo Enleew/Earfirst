@@ -10,7 +10,7 @@ Cover just the translation, listen once, then hold the backquote key to check wh
 1. Unzip the project. Open `chrome://extensions` and enable Developer mode.
 2. Choose **Load unpacked** and select the **extension** folder containing manifest.json.
 3. Open a video, then click Earfirst in the Extensions menu and choose **Turn on**.
-4. Adjust **Distance from bottom** until the strip covers the Chinese line. Increase this value to move up. Reduce **Height** if it covers English too. Width is centered.
+4. Adjust **Distance from bottom** until the strip covers the Chinese line. Increase this value to move up. Reduce **Height** if it covers English too. Choose **Blur** for a frosted mask. Hold **Shift** on the page and drag the mask or any corner. Release Shift for normal playback controls. Shrink a full-width mask before moving sideways. Native video fullscreen uses a solid cutout, so adjust before entering it.
 5. Close the popup and click the page. Hold **Backquote** (the key below Esc on a US keyboard) to peek. Release to resume practice.
 6. Reopen Earfirst to switch it off. After a full page reload, turn it on again. Each site keeps its own dimensions.
 
@@ -18,7 +18,7 @@ Cover just the translation, listen once, then hold the backquote key to check wh
 
 The popup injects mask.js into the active tab on demand. The script finds the largest visible video by onscreen area, estimates the picture bounds and positions a click-through black strip. A timer follows player changes. In native video fullscreen it clips the same rectangle out of the video, revealing the backdrop.
 
-The extension uses activeTab, scripting and local storage. It saves the site origin and three percentages locally. No account, network requests, audio capture, screenshots or external dependencies are required.
+The extension uses activeTab, scripting and local storage. It saves the site origin and mask position, size and blur preference locally. No account, network requests, audio capture, screenshots or external dependencies are required.
 
 ## Limits
 
