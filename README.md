@@ -1,6 +1,6 @@
 # Earfirst
 
-[English](README.md) · 简体中文
+[English](README.en.md) · 简体中文
 
 看英语视频时，总是忍不住先看中文字幕？Earfirst 是一款 Chrome 扩展，可以用一条黑色遮挡条盖住视频里自带的中文字幕。先试着听懂，没听清时再按住反引号键（<kbd>&#96;</kbd>）查看原文，松开后字幕会再次被遮住。
 
